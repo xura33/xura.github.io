@@ -1,409 +1,1937 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>xura — Веб-дизайн · Новогоднее издание</title>
-<meta name="description" content="Портфолио веб-дизайнера xura: сайты-визитки, лендинги и портфолио по вашим запросам.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;700;800&family=Lobster&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#070D1F;--bg2:#102A43;--ice:#67E8F9;--green:#34D399;
-  --gold:#FCD58B;--red:#F87171;--snow:#F0F9FF;
-  --glass:rgba(255,255,255,.05);--border:rgba(103,232,249,.2);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--snow);overflow-x:hidden;line-height:1.65}
-a{color:inherit;text-decoration:none}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070d1f">
+  <meta name="description" content="Портфолио xura — веб-дизайн, сайты-визитки, лендинги и портфолио с индивидуальным оформлением.">
+  <title>xura — веб-дизайнер</title>
 
-/* ===== Северное сияние ===== */
-.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at bottom,var(--bg2) 0%,var(--bg) 70%)}
-.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.33;animation:aurora 18s ease-in-out infinite alternate}
-.aurora span:nth-child(1){width:600px;height:300px;background:var(--green);top:-120px;left:-100px}
-.aurora span:nth-child(2){width:520px;height:300px;background:var(--ice);top:12%;right:-150px;animation-delay:-6s}
-.aurora span:nth-child(3){width:420px;height:260px;background:#8B5CF6;top:50%;left:30%;animation-delay:-12s;opacity:.18}
-@keyframes aurora{50%{transform:translate(120px,60px) scale(1.2)}100%{transform:translate(-60px,120px) scale(.9)}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
-#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+  <script>document.documentElement.classList.add('js');</script>
 
-/* ===== Гирлянда ===== */
-.garland{position:fixed;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-around;z-index:120;pointer-events:none;border-top:3px solid #1e293b}
-.bulb{width:12px;height:18px;border-radius:50%;background:currentColor;position:relative;animation:glow 1.4s ease-in-out infinite alternate}
-.bulb::before{content:"";position:absolute;top:-6px;left:3px;width:6px;height:7px;background:#334155;border-radius:2px}
-@keyframes glow{from{opacity:.3;box-shadow:none}to{opacity:1;box-shadow:0 0 14px 4px currentColor}}
+  <style>
+    :root {
+      --bg: #070d1f;
+      --bg-soft: #0d1930;
+      --panel: rgba(15, 29, 52, 0.72);
+      --line: rgba(190, 227, 255, 0.14);
+      --text: #f0f9ff;
+      --muted: #a9b8d0;
+      --ice: #67e8f9;
+      --green: #34d399;
+      --gold: #fcd58b;
+      --violet: #c4b5fd;
+      --body-font: 'Manrope', sans-serif;
+      --display-font: 'Unbounded', sans-serif;
+    }
 
-/* ===== Меню ===== */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:34px 6% 14px;background:linear-gradient(to bottom,rgba(7,13,31,.95),rgba(7,13,31,0))}
-.logo{font-family:'Lobster',cursive;font-size:32px;color:var(--gold);text-shadow:0 0 12px rgba(252,213,139,.5);position:relative;z-index:2}
-.links{display:flex;gap:32px;list-style:none}
-.links a{position:relative;font-weight:500;opacity:.85;transition:.3s}
-.links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:linear-gradient(90deg,var(--ice),var(--green));transition:.3s}
-.links a:hover{opacity:1}
-.links a:hover::after{width:100%}
-.burger{display:none;background:none;border:0;color:var(--snow);font-size:30px;cursor:pointer;position:relative;z-index:2}
+    * {
+      box-sizing: border-box;
+    }
 
-/* ===== Главный экран ===== */
-.hero{min-height:100vh;display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:center;padding:140px 6% 80px;max-width:1300px;margin:0 auto;position:relative}
-.badge{display:inline-block;padding:8px 18px;border-radius:30px;border:1px solid var(--border);background:var(--glass);font-size:14px;font-weight:700;letter-spacing:1px;color:var(--ice);margin-bottom:22px}
-.hero h1{font-family:'Unbounded',sans-serif;line-height:1.05;margin-bottom:24px}
-.hero h1 small{display:block;font-family:'Lobster',cursive;font-weight:400;font-size:clamp(28px,4vw,42px);color:var(--gold);text-shadow:0 0 14px rgba(252,213,139,.45)}
-.hero h1 .name{display:block;font-size:clamp(64px,11vw,130px);font-weight:800;background:linear-gradient(90deg,#fff,var(--ice),var(--green),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:300%}}
-.desc{max-width:580px;opacity:.82;margin-bottom:34px;font-size:17px}
-.btns{display:flex;gap:16px;flex-wrap:wrap}
-.btn{display:inline-block;padding:15px 28px;border-radius:14px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:16px;transition:.3s}
-.btn-main{background:linear-gradient(135deg,var(--red),#DC2626);color:#fff;box-shadow:0 0 25px rgba(248,113,113,.4)}
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(248,113,113,.7)}
-.btn-ghost{background:var(--glass);color:var(--snow);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--gold);box-shadow:0 0 25px rgba(252,213,139,.35);transform:translateY(-3px)}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
 
-.glass{background:var(--glass);border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.countdown{padding:36px 30px;text-align:center;animation:float 5s ease-in-out infinite;box-shadow:0 0 50px rgba(103,232,249,.12)}
-@keyframes float{50%{transform:translateY(-12px)}}
-.tree{font-size:66px;display:inline-block;animation:swing 3s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.countdown h3{font-family:'Lobster',cursive;font-weight:400;font-size:30px;color:var(--gold);margin:6px 0 20px}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cd div{background:rgba(103,232,249,.07);border-radius:14px;padding:14px 4px}
-.cd b{display:block;font-family:'Unbounded',sans-serif;font-size:26px;color:var(--ice)}
-.cd span{font-size:11px;text-transform:uppercase;opacity:.6;letter-spacing:1px}
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);text-align:center;font-size:14px;opacity:.6;letter-spacing:2px}
-.scroll i{display:block;font-style:normal;font-size:22px;animation:drop 2s ease-in-out infinite}
-@keyframes drop{50%{transform:translateY(8px)}}
+    ::selection {
+      background: rgba(103, 232, 249, 0.28);
+      color: #fff;
+    }
 
-/* ===== Секции ===== */
-section{padding:100px 6%;max-width:1300px;margin:0 auto}
-.title{font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,44px);text-align:center}
-.title::after{content:"✦ ❄ ✦";display:block;font-size:14px;color:var(--gold);letter-spacing:8px;margin-top:10px}
-.subtitle{text-align:center;opacity:.75;max-width:620px;margin:16px auto 54px;font-size:17px}
+    a {
+      color: inherit;
+    }
 
-/* Услуги */
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
-.service{padding:34px 30px;position:relative;overflow:hidden;transition:.4s}
-.service:hover{transform:translateY(-8px);border-color:var(--ice);box-shadow:0 10px 40px rgba(103,232,249,.22)}
-.service .num{position:absolute;top:14px;right:22px;font-family:'Unbounded',sans-serif;font-size:56px;font-weight:800;color:rgba(103,232,249,.09);transition:.4s}
-.service:hover .num{color:rgba(252,213,139,.22)}
-.service .icon{font-size:44px;display:inline-block;margin-bottom:16px}
-.service:hover .icon{animation:swing 1s ease-in-out infinite}
-.service h3{font-family:'Unbounded',sans-serif;font-size:21px;margin-bottom:12px}
-.service p{opacity:.78;font-size:15.5px}
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* Обо мне */
-.about{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:stretch}
-.quote-card{padding:40px 34px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative}
-.quote-card .label{font-family:'Lobster',cursive;font-size:24px;color:var(--gold);margin-bottom:14px}
-.quote-card .avatar{font-size:76px;margin-bottom:10px;display:inline-block;animation:float 4s ease-in-out infinite}
-.quote-card blockquote{font-family:'Unbounded',sans-serif;font-size:20px;line-height:1.45;color:var(--ice)}
-.about-text{padding:40px 36px;font-size:17px}
-.about-text p+p{margin-top:16px}
-.about-text p{opacity:.88}
+    button {
+      font: inherit;
+    }
 
-/* Этапы — ёлочные шары */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.step{padding:30px 22px 26px;text-align:center;transition:.4s;margin-top:44px}
-.step:hover{border-color:var(--gold);box-shadow:0 0 30px rgba(252,213,139,.22)}
-.ball{width:72px;height:72px;border-radius:50%;margin:-70px auto 20px;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:800;font-size:20px;color:#fff;position:relative;transform-origin:50% -40px;animation:swing 3s ease-in-out infinite;box-shadow:0 0 25px currentColor}
-.ball::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:16px;height:10px;background:#cbd5e1;border-radius:3px}
-.ball::after{content:"";position:absolute;bottom:calc(100% + 8px);left:50%;width:1px;height:34px;background:rgba(240,249,255,.4)}
-.b1{background:radial-gradient(circle at 30% 30%,#fecaca,#DC2626 60%,#7f1d1d);color:#F87171}
-.b2{background:radial-gradient(circle at 30% 30%,#fef3c7,#D97706 60%,#78350f);color:#FCD58B;animation-delay:-.7s}
-.b3{background:radial-gradient(circle at 30% 30%,#a7f3d0,#059669 60%,#064e3b);color:#34D399;animation-delay:-1.4s}
-.b4{background:radial-gradient(circle at 30% 30%,#cffafe,#0891B2 60%,#164e63);color:#67E8F9;animation-delay:-2.1s}
-.ball span{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
-.step p{opacity:.85;font-size:15.5px}
+    :focus-visible {
+      outline: 2px solid var(--ice);
+      outline-offset: 4px;
+    }
 
-/* Контакты */
-.contact{padding:56px 40px;text-align:center;position:relative;overflow:hidden}
-.contact .gift{font-size:70px;display:inline-block;animation:swing 2.5s ease-in-out infinite}
-.contact h2{margin:10px 0 0}
-.contact p{opacity:.82;max-width:520px;margin:18px auto 30px;font-size:18px}
-.contact .btns{justify-content:center}
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
 
-footer{text-align:center;padding:30px;opacity:.6;font-size:14px}
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(103, 232, 249, 0.11), transparent 32%),
+        radial-gradient(circle at 85% 28%, rgba(52, 211, 153, 0.08), transparent 30%),
+        linear-gradient(180deg, #070d1f 0%, #0a1428 52%, #070d1f 100%);
+    }
 
-/* Появление при скролле */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
-.reveal.show{opacity:1;transform:none}
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(103,232,249,.65) 0 1px, transparent 1.5px);
+      background-position: 0 0, 45px 60px;
+      background-size: 130px 130px, 190px 190px;
+    }
 
-/* Тост «желание» */
-#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,150px);z-index:130;padding:16px 26px;border-radius:16px;background:rgba(7,13,31,.92);border:1px solid var(--gold);box-shadow:0 0 30px rgba(252,213,139,.35);font-weight:700;transition:.5s;text-align:center;max-width:90%}
-#toast.show{transform:translate(-50%,0)}
+    .aurora {
+      position: absolute;
+      width: 55vw;
+      height: 55vw;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.12;
+      animation: auroraMove 14s ease-in-out infinite alternate;
+    }
 
-/* Кнопка эффектов и след курсора */
-#toggle{position:fixed;left:18px;bottom:18px;z-index:110;width:50px;height:50px;border-radius:50%;cursor:pointer;border:1px solid var(--border);background:rgba(7,13,31,.8);font-size:22px;box-shadow:0 0 20px rgba(103,232,249,.3);transition:.4s}
-#toggle:hover{transform:rotate(180deg) scale(1.1)}
-.trail{position:fixed;pointer-events:none;z-index:60;color:#fff;text-shadow:0 0 6px var(--ice);animation:trail 1s linear forwards}
-@keyframes trail{to{transform:translateY(30px) rotate(180deg);opacity:0}}
+    .aurora-one {
+      top: -25%;
+      left: -15%;
+      background: var(--ice);
+    }
 
-/* ===== Адаптив ===== */
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;text-align:center;padding-top:130px;padding-bottom:110px}
-  .desc{margin-left:auto;margin-right:auto}
-  .btns{justify-content:center}
-  .about{grid-template-columns:1fr}
-}
-@media(max-width:800px){
-  .burger{display:block}
-  .links{position:fixed;top:0;right:-100%;height:100vh;width:75%;flex-direction:column;justify-content:center;align-items:center;gap:36px;font-size:20px;background:rgba(7,13,31,.97);transition:.4s}
-  .links.open{right:0}
-  section{padding:70px 6%}
-  .cd b{font-size:20px}
-  .countdown{padding:26px 18px}
-  .about-text,.quote-card{padding:30px 24px}
-}
-@media(max-width:520px){.steps{grid-template-columns:1fr}.contact{padding:44px 22px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+    .aurora-two {
+      right: -20%;
+      bottom: -25%;
+      background: var(--green);
+      animation-delay: -7s;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 3;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Навигация */
+    .header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .nav-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 66px;
+      padding: 10px 12px 10px 16px;
+      pointer-events: auto;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(7, 13, 31, 0.68);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .header.scrolled .nav-wrap {
+      background: rgba(7, 13, 31, 0.9);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--display-font);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgba(103, 232, 249, 0.25);
+      border-radius: 12px;
+      background: rgba(103, 232, 249, 0.08);
+      color: var(--ice);
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+      margin-right: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--ice);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid rgba(103, 232, 249, 0.22);
+      border-radius: 12px;
+      background: rgba(103, 232, 249, 0.08);
+      color: var(--ice);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .nav-cta:hover {
+      background: rgba(103, 232, 249, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      margin-left: auto;
+      padding: 0;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.04);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-toggle span {
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--text);
+      transition: 0.25s;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      align-items: center;
+      padding: 150px 0 90px;
+    }
+
+    .garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: -2%;
+      width: 104%;
+      height: 42px;
+      border-bottom: 1px solid rgba(190, 227, 255, 0.2);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .garland span {
+      --light: var(--gold);
+      position: absolute;
+      width: 7px;
+      height: 12px;
+      border-radius: 3px 3px 6px 6px;
+      background: var(--light);
+      box-shadow: 0 0 9px var(--light), 0 0 22px var(--light);
+      transform: translateX(-50%);
+      animation: lightPulse 2.6s ease-in-out infinite;
+    }
+
+    .garland span::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 1px;
+      width: 5px;
+      height: 4px;
+      border-radius: 2px;
+      background: #71819b;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.85fr);
+      align-items: center;
+      gap: 64px;
+    }
+
+    .hero-content {
+      animation: heroIn 0.8s ease both;
+    }
+
+    .hero-visual {
+      animation: heroIn 0.8s 0.15s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #c8d5e8;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot,
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    h1 {
+      margin-bottom: 26px;
+      font-family: var(--display-font);
+      font-size: clamp(2.5rem, 5.4vw, 5rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.055em;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, var(--ice), #a7f3d0 48%, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 660px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .hero-actions,
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.93rem;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .button svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, #a5f3fc, var(--ice));
+      color: #06202a;
+      box-shadow: 0 12px 32px rgba(103, 232, 249, 0.17);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 38px rgba(103, 232, 249, 0.28);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+    }
+
+    .button-secondary:hover {
+      background: rgba(255, 255, 255, 0.075);
+      transform: translateY(-3px);
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 38px;
+      color: #8294af;
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+
+    .mouse {
+      position: relative;
+      width: 20px;
+      height: 30px;
+      border: 1px solid #62748f;
+      border-radius: 12px;
+    }
+
+    .mouse::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 2px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--ice);
+      animation: scrollDot 1.8s ease-in-out infinite;
+    }
+
+    /* Новогодняя карточка */
+    .winter-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid rgba(190, 227, 255, 0.17);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(20, 40, 68, 0.88), rgba(8, 18, 38, 0.82));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255,255,255,.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.35s, border-color 0.35s;
+    }
+
+    .winter-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -100px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(103, 232, 249, 0.12);
+      filter: blur(55px);
+    }
+
+    .winter-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(103, 232, 249, 0.3);
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .card-label span:last-child {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .winter-scene {
+      position: relative;
+      height: 250px;
+      margin: 2px -8px 0;
+    }
+
+    .winter-scene svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .scene-star {
+      position: absolute;
+      z-index: 2;
+      color: var(--gold);
+      animation: twinkle 2.5s ease-in-out infinite;
+    }
+
+    .star-one { top: 18%; left: 12%; }
+    .star-two { top: 12%; right: 15%; animation-delay: -0.8s; }
+    .star-three { top: 43%; right: 5%; animation-delay: -1.5s; }
+
+    .tree {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: treeSway 6s ease-in-out infinite;
+    }
+
+    .ornament {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ornamentGlow 2.8s ease-in-out infinite;
+    }
+
+    .gift-one {
+      animation: giftFloat 4s ease-in-out infinite;
+    }
+
+    .gift-two {
+      animation: giftFloat 4s -2s ease-in-out infinite;
+    }
+
+    .countdown-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 4px 0 15px;
+    }
+
+    .mini-label {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .countdown-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .countdown-year {
+      padding: 5px 10px;
+      border: 1px solid rgba(252, 213, 139, 0.2);
+      border-radius: 9px;
+      color: var(--gold);
+      font-family: var(--display-font);
+      font-size: 0.72rem;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-unit {
+      padding: 12px 5px 10px;
+      border: 1px solid rgba(190, 227, 255, 0.1);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      text-align: center;
+    }
+
+    .countdown-unit strong {
+      display: block;
+      font-family: var(--display-font);
+      font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .countdown-unit span {
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card-foot {
+      margin: 15px 0 0;
+      color: #8294af;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+
+    /* Общие секции */
+    .section {
+      position: relative;
+      padding: 110px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .section h2,
+    .contact-card h2 {
+      margin-bottom: 16px;
+      font-family: var(--display-font);
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .services-grid .reveal:nth-child(2),
+    .process-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+
+    .services-grid .reveal:nth-child(3),
+    .process-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+
+    .process-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+    /* Услуги */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: flex;
+      min-height: 390px;
+      overflow: hidden;
+      flex-direction: column;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: inset 0 1px rgba(255,255,255,.035);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(103,232,249,.1), transparent 45%);
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(103, 232, 249, 0.28);
+      box-shadow: 0 24px 55px rgba(0,0,0,.22);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .service-number {
+      color: #65778f;
+      font-family: var(--display-font);
+      font-size: 0.8rem;
+    }
+
+    .service-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(103, 232, 249, 0.17);
+      border-radius: 15px;
+      background: rgba(103, 232, 249, 0.07);
+      color: var(--ice);
+    }
+
+    .service-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+
+    .service-card p {
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      color: var(--ice);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .card-link span {
+      transition: transform 0.25s;
+    }
+
+    .card-link:hover span {
+      transform: translateX(5px);
+    }
+
+    /* Обо мне */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .about-visual {
+      position: relative;
+      display: grid;
+      min-height: 450px;
+      overflow: hidden;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(103,232,249,.12), transparent 45%),
+        rgba(15, 29, 52, 0.58);
+    }
+
+    .about-monogram {
+      position: relative;
+      z-index: 2;
+      font-family: var(--display-font);
+      font-size: clamp(3.6rem, 7vw, 5.8rem);
+      font-weight: 700;
+      letter-spacing: -0.09em;
+      text-shadow: 0 0 45px rgba(103,232,249,.2);
+    }
+
+    .about-monogram span {
+      color: var(--ice);
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(103, 232, 249, 0.13);
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 12%;
+      left: 12%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 16px var(--gold);
+    }
+
+    .orbit-one {
+      width: 280px;
+      height: 280px;
+    }
+
+    .orbit-two {
+      width: 370px;
+      height: 370px;
+      animation-direction: reverse;
+      animation-duration: 28s;
+    }
+
+    .orbit-two::after {
+      top: auto;
+      right: 8%;
+      bottom: 20%;
+      left: auto;
+      background: var(--green);
+      box-shadow: 0 0 16px var(--green);
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 3;
+      color: #c8d5e8;
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+    }
+
+    .tag-one {
+      top: 48px;
+      left: 38px;
+      transform: rotate(-8deg);
+    }
+
+    .tag-two {
+      top: 70px;
+      right: 35px;
+      color: var(--gold);
+      transform: rotate(7deg);
+    }
+
+    .about-status {
+      position: absolute;
+      bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 13, 31, 0.72);
+      color: #c8d5e8;
+      font-size: 0.75rem;
+    }
+
+    .about-copy blockquote {
+      margin: 0 0 25px;
+      padding: 4px 0 4px 20px;
+      border-left: 2px solid var(--gold);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .about-copy > p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .values {
+      display: grid;
+      gap: 11px;
+      margin: 25px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .values li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #d5e2f1;
+      font-size: 0.92rem;
+    }
+
+    .check {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Этапы */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .process-card {
+      padding: 26px 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(15, 29, 52, 0.5);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .process-card:hover {
+      transform: translateY(-5px);
+      background: rgba(20, 40, 68, 0.72);
+    }
+
+    .process-number {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--ice);
+      font-family: var(--display-font);
+      font-size: 1rem;
+    }
+
+    .process-card:nth-child(2) .process-number { color: var(--green); }
+    .process-card:nth-child(3) .process-number { color: var(--violet); }
+    .process-card:nth-child(4) .process-number { color: var(--gold); }
+
+    .process-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Контакты */
+    .contact-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 65px 35px;
+      border: 1px solid rgba(103, 232, 249, 0.2);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(103,232,249,.13), transparent 35%),
+        radial-gradient(circle at 90% 90%, rgba(52,211,153,.1), transparent 35%),
+        rgba(15, 29, 52, 0.82);
+      box-shadow: 0 30px 80px rgba(0,0,0,.25);
+      text-align: center;
+    }
+
+    .contact-card::after {
+      content: "✦";
+      position: absolute;
+      z-index: -1;
+      top: -75px;
+      right: 25px;
+      color: rgba(103,232,249,.07);
+      font-size: 15rem;
+      line-height: 1;
+      transform: rotate(15deg);
+    }
+
+    .contact-card > p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      justify-content: center;
+    }
+
+    .contact-note {
+      display: block;
+      margin-top: 20px;
+      color: #8294af;
+      font-size: 0.78rem;
+    }
+
+    .footer {
+      padding: 30px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: #8294af;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .to-top {
+      color: #c8d5e8;
+      text-decoration: none;
+    }
+
+    .to-top:hover {
+      color: var(--ice);
+    }
+
+    /* Анимации */
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes auroraMove {
+      to { transform: translate(8vw, 6vh) scale(1.15); }
+    }
+
+    @keyframes lightPulse {
+      0%, 100% { opacity: 0.5; filter: brightness(0.8); }
+      50% { opacity: 1; filter: brightness(1.35); }
+    }
+
+    @keyframes dotPulse {
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @keyframes scrollDot {
+      0% { opacity: 0; transform: translateY(0); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0); }
+      50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    @keyframes ornamentGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-content {
+        max-width: 760px;
+      }
+
+      .hero-visual {
+        width: min(100%, 560px);
+        margin-inline: auto;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-copy {
+        order: 1;
+      }
+
+      .about-visual {
+        order: 2;
+        min-height: 380px;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header {
+        top: 10px;
+      }
+
+      .nav-wrap {
+        min-height: 60px;
+        border-radius: 17px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 9px);
+        right: 0;
+        left: 0;
+        display: flex;
+        margin: 0;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: rgba(7, 13, 31, 0.97);
+        box-shadow: 0 20px 45px rgba(0,0,0,.3);
+        transition: 0.25s;
+      }
+
+      .nav-links.open {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        padding: 11px 13px;
+        border-radius: 10px;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .nav-links a:hover {
+        background: rgba(255,255,255,.05);
+      }
+
+      .hero {
+        padding: 125px 0 70px;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .winter-card {
+        padding: 19px;
+        border-radius: 24px;
+      }
+
+      .winter-scene {
+        height: 220px;
+      }
+
+      .contact-card {
+        padding: 45px 22px;
+        border-radius: 25px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .brand {
+        font-size: 0.9rem;
+      }
+
+      .eyebrow {
+        font-size: 0.67rem;
+      }
+
+      .hero-description {
+        font-size: 0.96rem;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .button,
+      .contact-actions .button {
+        width: 100%;
+      }
+
+      .countdown {
+        gap: 5px;
+      }
+
+      .countdown-unit {
+        padding-inline: 3px;
+      }
+
+      .countdown-unit span {
+        font-size: 0.56rem;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 340px;
+      }
+
+      .orbit-one {
+        width: 230px;
+        height: 230px;
+      }
+
+      .orbit-two {
+        width: 310px;
+        height: 310px;
+      }
+
+      .tag-one { left: 22px; }
+      .tag-two { right: 20px; }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      #snow {
+        display: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
-<div class="aurora"><span></span><span></span><span></span></div>
-<canvas id="fx"></canvas>
-<div class="garland" id="garland"></div>
-
-<!-- ===== МЕНЮ ===== -->
-<nav>
-  <a href="#" class="logo">xura</a>
-  <ul class="links" id="links">
-    <li><a href="#services">Услуги</a></li>
-    <li><a href="#about">Обо мне</a></li>
-    <li><a href="#process">Как работаю</a></li>
-    <li><a href="#contact">Контакты</a></li>
-  </ul>
-  <button class="burger" id="burger" aria-label="Меню">☰</button>
-</nav>
-
-<!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
-<header class="hero">
-  <div>
-    <div class="badge">❄ Веб-дизайн · Новогоднее издание</div>
-    <h1><small>Портфолио</small><span class="name">xura</span></h1>
-    <p class="desc">Я веб-дизайнер, и каждый проект для меня начинается с вашей идеи. Продумываю структуру, подбираю цвета, шрифты и анимации, чтобы сайт был не просто красивым, а удобным и запоминающимся. Я только начинаю путь в профессии, поэтому вкладываюсь в каждую работу и довожу её до результата, которым вы будете довольны.</p>
-    <div class="btns">
-      <a href="https://t.me/USERNAME" class="btn btn-main" target="_blank">🎄 Написать в Telegram</a>
-      <button class="btn btn-ghost" id="wish">✨ Загадать желание</button>
-    </div>
+  <div class="page-bg" aria-hidden="true">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
   </div>
 
-  <div class="glass countdown">
-    <div class="tree">🎄</div>
-    <h3 id="cd-title">До Нового года</h3>
-    <div class="cd" id="cd">
-      <div><b id="d">0</b><span>дней</span></div>
-      <div><b id="h">0</b><span>часов</span></div>
-      <div><b id="m">0</b><span>минут</span></div>
-      <div><b id="s">0</b><span>секунд</span></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="header" id="header">
+    <div class="container">
+      <div class="nav-wrap">
+        <a class="brand" href="#top" aria-label="xura — наверх">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 2v20M4 7l16 10M4 17 20 7M8 4l4 3 4-3M8 20l4-3 4 3M3 10l4 1-1 4M21 10l-4 1 1 4"/>
+            </svg>
+          </span>
+          xura
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Основная навигация">
+          <a href="#services">Услуги</a>
+          <a href="#about">Обо мне</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <!-- Если другой Telegram, замени xura33 на свой username -->
+        <a class="nav-cta" href="https://t.me/xura33" target="_blank" rel="noopener noreferrer">
+          Написать мне
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <a href="#services" class="scroll">листай вниз…<i>❄</i></a>
-</header>
+  <main>
+    <section class="hero" id="top">
+      <div class="garland" id="garland" aria-hidden="true"></div>
 
-<!-- ===== УСЛУГИ ===== -->
-<section id="services">
-  <h2 class="title reveal">Мои услуги</h2>
-  <p class="subtitle reveal">Каждый сайт я создаю полностью по запросам клиента, чтобы результат максимально понравился именно вам.</p>
-  <div class="services">
-    <div class="glass service reveal">
-      <div class="num">01</div>
-      <div class="icon">🎁</div>
-      <h3>Сайт-визитка</h3>
-      <p>Короткий сайт о вас или вашем деле. Структуру, цвета, шрифты и анимации выбираете вы, а я собираю всё по вашим запросам. Показываю варианты и дорабатываю, пока результат не понравится вам больше всего.</p>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Веб-дизайн · Новогоднее издание
+            </div>
+
+            <h1>
+              Портфолио
+              <span class="gradient-text">xura</span>
+            </h1>
+
+            <p class="hero-description">
+              Я веб-дизайнер, и каждый проект для меня начинается с вашей идеи.
+              Продумываю структуру, подбираю цвета, шрифты и анимации, чтобы сайт
+              был не просто красивым, а удобным и запоминающимся. Я только начинаю
+              путь в профессии, поэтому вкладываюсь в каждую работу и довожу её до
+              результата, которым вы будете довольны.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://t.me/xura33" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"/>
+                  <path d="M22 2 11 13"/>
+                </svg>
+                Написать в Telegram
+              </a>
+
+              <a class="button button-secondary" href="#services">
+                Смотреть услуги
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="availability">
+              <span class="status-dot" aria-hidden="true"></span>
+              Открыт к первым проектам и новым идеям
+            </div>
+
+            <a class="scroll-hint" href="#services">
+              <span class="mouse" aria-hidden="true"></span>
+              листайте вниз, чтобы познакомиться…
+            </a>
+          </div>
+
+          <div class="hero-visual">
+            <div class="winter-card">
+              <div class="card-label">
+                <span>Зимнее настроение</span>
+                <span aria-hidden="true">❄</span>
+              </div>
+
+              <div class="winter-scene" aria-hidden="true">
+                <span class="scene-star star-one">✦</span>
+                <span class="scene-star star-two">✦</span>
+                <span class="scene-star star-three">✧</span>
+
+                <svg viewBox="0 0 420 250">
+                  <defs>
+                    <linearGradient id="treeFill" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#34d399"/>
+                      <stop offset="1" stop-color="#0f766e"/>
+                    </linearGradient>
+                    <filter id="starGlow" x="-200%" y="-200%" width="400%" height="400%">
+                      <feGaussianBlur stdDeviation="4" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <ellipse cx="210" cy="218" rx="160" ry="18" fill="rgba(103,232,249,.07)"/>
+                  <path d="M45 216 Q130 198 210 214 T375 216" fill="none" stroke="rgba(240,249,255,.22)" stroke-width="3" stroke-linecap="round"/>
+
+                  <g class="tree">
+                    <rect x="201" y="176" width="18" height="34" rx="4" fill="#8b5e45"/>
+                    <path d="M210 42 L166 108 L191 108 L136 180 L284 180 L229 108 L254 108 Z" fill="url(#treeFill)"/>
+                    <path d="m210 17 5.2 10.5 11.6 1.7-8.4 8.2 2 11.5-10.4-5.4-10.4 5.4 2-11.5-8.4-8.2 11.6-1.7L210 17Z" fill="#fcd58b" filter="url(#starGlow)"/>
+
+                    <circle class="ornament" cx="210" cy="91" r="5" fill="#fcd58b"/>
+                    <circle class="ornament" cx="187" cy="124" r="5" fill="#67e8f9" style="animation-delay:-.5s"/>
+                    <circle class="ornament" cx="233" cy="139" r="5" fill="#fb7185" style="animation-delay:-1s"/>
+                    <circle class="ornament" cx="177" cy="158" r="5" fill="#c4b5fd" style="animation-delay:-1.5s"/>
+                    <circle class="ornament" cx="246" cy="166" r="5" fill="#fcd58b" style="animation-delay:-2s"/>
+                    <circle class="ornament" cx="213" cy="157" r="5" fill="#67e8f9" style="animation-delay:-2.4s"/>
+                  </g>
+
+                  <g class="gift-one">
+                    <rect x="304" y="184" width="43" height="34" rx="5" fill="#7c3aed"/>
+                    <rect x="322" y="184" width="7" height="34" fill="#fcd58b"/>
+                    <rect x="304" y="195" width="43" height="6" fill="#fcd58b"/>
+                    <path d="M325 184c-14-2-18-12-12-14 6-2 12 8 12 14Zm0 0c14-2 18-12 12-14-6-2-12 8-12 14Z" fill="none" stroke="#fcd58b" stroke-width="3"/>
+                  </g>
+
+                  <g class="gift-two">
+                    <rect x="67" y="194" width="36" height="25" rx="4" fill="#0891b2"/>
+                    <rect x="82" y="194" width="6" height="25" fill="#fcd58b"/>
+                    <rect x="67" y="202" width="36" height="5" fill="#fcd58b"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="countdown-head">
+                <div>
+                  <span class="mini-label">волшебство уже близко</span>
+                  <h2 id="countdown-title">До Нового года</h2>
+                </div>
+                <span class="countdown-year" id="new-year-label"></span>
+              </div>
+
+              <div class="countdown" role="timer" aria-label="Обратный отсчёт до Нового года">
+                <div class="countdown-unit">
+                  <strong id="days">00</strong>
+                  <span>дней</span>
+                </div>
+                <div class="countdown-unit">
+                  <strong id="hours">00</strong>
+                  <span>часов</span>
+                </div>
+                <div class="countdown-unit">
+                  <strong id="minutes">00</strong>
+                  <span>минут</span>
+                </div>
+                <div class="countdown-unit">
+                  <strong id="seconds">00</strong>
+                  <span>секунд</span>
+                </div>
+              </div>
+
+              <p class="card-foot">Пусть новый год принесёт интересные идеи и проекты ✦</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">что я могу создать для вас</span>
+          <h2>Мои услуги</h2>
+          <p>
+            Каждый сайт я создаю по вашим запросам, чтобы результат максимально
+            понравился именно вам.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card spotlight reveal">
+            <div class="service-top">
+              <span class="service-number">01</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M3 9h18M9 21V9"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Сайт-визитка</h3>
+            <p>
+              Короткий сайт о вас или вашем деле. Структуру, цвета, шрифты и анимации
+              выбираете вы, а я собираю всё по вашим запросам. Показываю варианты и
+              дорабатываю, пока результат не понравится вам больше всего.
+            </p>
+            <a class="card-link" href="#contacts">Обсудить проект <span>→</span></a>
+          </article>
+
+          <article class="service-card spotlight reveal">
+            <div class="service-top">
+              <span class="service-number">02</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="14" rx="3"/>
+                  <path d="M8 22h8M12 18v4M7 9h6M7 13h4"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Лендинг</h3>
+            <p>
+              Одностраничный сайт для продукта, услуги или события. Делаю его под
+              вашу задачу и вашу аудиторию, ровно так, как вы это себе представляете.
+            </p>
+            <a class="card-link" href="#contacts">Обсудить проект <span>→</span></a>
+          </article>
+
+          <article class="service-card spotlight reveal">
+            <div class="service-top">
+              <span class="service-number">03</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="m21 15-5-5L5 21"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Портфолио</h3>
+            <p>
+              Сайт, чтобы показать ваши работы: для дизайнера, фотографа или художника.
+              Оформление подбираем вместе, а я довожу его до состояния, которым вам
+              захочется делиться.
+            </p>
+            <a class="card-link" href="#contacts">Обсудить проект <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <span class="floating-tag tag-one">цвет и настроение</span>
+            <span class="floating-tag tag-two">внимание к деталям</span>
+            <div class="about-monogram">xura<span>.</span></div>
+            <div class="about-status">
+              <span class="status-dot"></span>
+              открыт к новым проектам
+            </div>
+          </div>
+
+          <div class="about-copy reveal">
+            <span class="kicker">немного обо мне</span>
+            <h2>Обо мне</h2>
+
+            <blockquote>
+              «Хороший сайт — не просто красивый, а удобный и запоминающийся»
+            </blockquote>
+
+            <p>
+              Я начинающий веб-дизайнер и сейчас ищу своих первых клиентов. Для меня
+              сайт — это не просто набор блоков, а способ рассказать о человеке или
+              деле так, чтобы это запомнилось.
+            </p>
+
+            <p>
+              Работаю по вашим запросам: сначала разбираюсь, что именно вам нужно и
+              кто будет смотреть сайт, затем предлагаю структуру, визуальный стиль и
+              детали, которые делают страницу живой и приятной в использовании.
+            </p>
+
+            <p>
+              Я только набираюсь опыта, поэтому отношусь к каждой задаче внимательно,
+              охотно вношу правки и не остановлюсь, пока результат не понравится именно вам.
+            </p>
+
+            <ul class="values">
+              <li><span class="check">✓</span> Индивидуальный подход к каждой идее</li>
+              <li><span class="check">✓</span> Внимание к структуре и удобству</li>
+              <li><span class="check">✓</span> Правки по вашим пожеланиям</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">всё понятно и пошагово</span>
+          <h2>От идеи до готового сайта</h2>
+          <p>Четыре шага, которые помогут превратить вашу идею в готовый результат.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="process-number">I</span>
+            <p>Слушаю вашу идею и узнаю, кто будет смотреть сайт.</p>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-number">II</span>
+            <p>Предлагаю структуру, цвета, шрифты и анимации.</p>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-number">III</span>
+            <p>Собираю сайт и показываю вам варианты.</p>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-number">IV</span>
+            <p>Дорабатываю, пока результат вам не понравится.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="kicker">есть идея?</span>
+          <h2>Давайте обсудим ваш проект</h2>
+          <p>
+            Напишите, если готовы. Расскажите, какой сайт вам нужен, — вместе продумаем
+            структуру, стиль и детали. Отвечаю даже после полуночи.
+          </p>
+
+          <div class="contact-actions">
+            <a class="button button-primary" href="https://t.me/xura33" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+              </svg>
+              Написать в Telegram
+            </a>
+
+            <a class="button button-secondary" href="https://github.com/xura33" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+              </svg>
+              Мой GitHub
+            </a>
+          </div>
+
+          <span class="contact-note">Сначала просто расскажите свою идею — без сложных терминов.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> xura · Веб-дизайн</p>
+      <p>Сделано с вниманием к деталям ❄</p>
+      <a class="to-top" href="#top">Наверх ↑</a>
     </div>
-    <div class="glass service reveal">
-      <div class="num">02</div>
-      <div class="icon">🎆</div>
-      <h3>Лендинг</h3>
-      <p>Одностраничный сайт для продукта, услуги или события. Делаю его под вашу задачу и вашу аудиторию, ровно так, как вы это себе представляете.</p>
-    </div>
-    <div class="glass service reveal">
-      <div class="num">03</div>
-      <div class="icon">🖼️</div>
-      <h3>Портфолио</h3>
-      <p>Сайт, чтобы показать ваши работы: для дизайнера, фотографа, художника. Оформление подбираем вместе, а я довожу его до состояния, которым вам захочется делиться.</p>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ===== ОБО МНЕ ===== -->
-<section id="about">
-  <h2 class="title reveal">Обо мне</h2>
-  <p class="subtitle reveal">Немного о том, кто будет создавать ваш сайт.</p>
-  <div class="about">
-    <div class="glass quote-card reveal">
-      <div class="avatar">⛄</div>
-      <div class="label">дизайнер из зимней сказки</div>
-      <blockquote>«Хороший сайт — как новогоднее чудо: его невозможно забыть»</blockquote>
-    </div>
-    <div class="glass about-text reveal">
-      <p>Я начинающий веб-дизайнер и сейчас ищу своих первых клиентов. Для меня сайт — это не просто набор блоков, а способ рассказать о человеке или деле так, чтобы это запомнилось.</p>
-      <p>Работаю строго по вашим запросам: сначала разбираюсь, что именно вам нужно и кто будет смотреть сайт, затем предлагаю структуру, визуальный стиль и детали, которые делают страницу живой и приятной в использовании.</p>
-      <p>Я только набираюсь опыта, поэтому отношусь к каждой задаче внимательно, охотно вношу правки и не остановлюсь, пока результат не понравится именно вам.</p>
-    </div>
-  </div>
-</section>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<!-- ===== КАК РАБОТАЮ ===== -->
-<section id="process">
-  <h2 class="title reveal">Как рождается сайт</h2>
-  <p class="subtitle reveal">Четыре шага от вашей идеи до сайта, который запомнится.</p>
-  <div class="steps">
-    <div class="glass step reveal"><div class="ball b1"><span>I</span></div><p>Слушаю вашу идею и узнаю, кто будет смотреть сайт.</p></div>
-    <div class="glass step reveal"><div class="ball b2"><span>II</span></div><p>Предлагаю структуру, цвета, шрифты и анимации.</p></div>
-    <div class="glass step reveal"><div class="ball b3"><span>III</span></div><p>Собираю сайт и показываю варианты.</p></div>
-    <div class="glass step reveal"><div class="ball b4"><span>IV</span></div><p>Дорабатываю, пока результат вам не понравится.</p></div>
-  </div>
-</section>
+    /* Гирлянда */
+    const garland = document.getElementById('garland');
+    const lightColors = ['#fcd58b', '#67e8f9', '#34d399', '#c4b5fd', '#fb7185'];
 
-<!-- ===== КОНТАКТЫ ===== -->
-<section id="contact">
-  <div class="glass contact reveal">
-    <div class="gift">🎁</div>
-    <h2 class="title">Загадай желание</h2>
-    <p>Напишите, если готовы. Отвечаю даже в новогоднюю ночь. ✨</p>
-    <div class="btns">
-      <a href="https://t.me/USERNAME" class="btn btn-main" target="_blank">✈️ Написать в Telegram</a>
-    </div>
-  </div>
-</section>
+    for (let i = 0; i < 25; i++) {
+      const light = document.createElement('span');
+      const position = i / 24;
 
-<footer>Сделано с ❄️ и ☕ · © <span id="year"></span> xura</footer>
-
-<div id="toast"></div>
-<button id="toggle" title="Эффекты вкл/выкл">❄️</button>
-
-<script>
-(function(){
-  var colors=['#F87171','#FCD58B','#34D399','#67E8F9','#C084FC'];
-  var fxOn=true;
-
-  /* --- Гирлянда --- */
-  var garland=document.getElementById('garland');
-  function buildGarland(){
-    garland.innerHTML='';
-    var n=Math.floor(innerWidth/45);
-    for(var i=0;i<n;i++){
-      var b=document.createElement('div');
-      b.className='bulb';
-      b.style.color=colors[i%colors.length];
-      b.style.marginTop=(10+Math.sin(i/1.5)*8+8)+'px';
-      b.style.animationDelay=(i%5)*0.28+'s';
-      garland.appendChild(b);
+      light.style.left = `${2 + position * 96}%`;
+      light.style.top = `${9 + Math.sin(position * Math.PI) * 25}px`;
+      light.style.setProperty('--light', lightColors[i % lightColors.length]);
+      light.style.animationDelay = `${-i * 0.17}s`;
+      garland.appendChild(light);
     }
-  }
 
-  /* --- Снег и салют --- */
-  var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),W,H,flakes=[],sparks=[];
-  function resize(){
-    W=cv.width=innerWidth;H=cv.height=innerHeight;
-    var n=innerWidth<700?70:160;flakes=[];
-    for(var i=0;i<n;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.8,s:Math.random()+.4,a:Math.random()*6.28,w:Math.random()*.02+.005,o:Math.random()*.6+.3});
-    buildGarland();
-  }
-  function loop(){
-    ctx.clearRect(0,0,W,H);
-    if(fxOn)for(var i=0;i<flakes.length;i++){
-      var f=flakes[i];f.a+=f.w;f.y+=f.s;f.x+=Math.sin(f.a)*.5;
-      if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
-      ctx.globalAlpha=f.o;ctx.fillStyle='#F0F9FF';
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.28);ctx.fill();
-    }
-    for(var j=sparks.length-1;j>=0;j--){
-      var p=sparks[j];p.vx*=.98;p.vy=p.vy*.98+.05;p.x+=p.vx;p.y+=p.vy;p.life-=.012;
-      if(p.life<=0){sparks.splice(j,1);continue}
-      ctx.globalAlpha=p.life;ctx.fillStyle=p.c;
-      ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,6.28);ctx.fill();
-    }
-    ctx.globalAlpha=1;
-    requestAnimationFrame(loop);
-  }
-  function firework(x,y){
-    var c=colors[Math.floor(Math.random()*colors.length)];
-    for(var i=0;i<80;i++){
-      var ang=Math.random()*6.28,sp=Math.random()*5+1;
-      sparks.push({x:x,y:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,c:Math.random()>.3?c:'#fff'});
-    }
-  }
-  function salute(){
-    for(var i=0;i<7;i++)setTimeout(function(){firework(Math.random()*W*.8+W*.1,Math.random()*H*.4+H*.1)},i*280);
-  }
-  document.addEventListener('dblclick',function(e){firework(e.clientX,e.clientY)});
-  addEventListener('resize',resize);
-  resize();loop();
+    /* Шапка и мобильное меню */
+    const header = document.getElementById('header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
 
-  /* --- Загадать желание --- */
-  var wishes=[
-    'Желание принято! Оно сбудется в новом году 🎁',
-    'Дед Мороз уже прочитал твоё желание 🎅',
-    'Загадано! Самое время заказать свой сайт ✨',
-    'Пусть новый год будет волшебным ❄️'
-  ];
-  var toast=document.getElementById('toast'),tt;
-  document.getElementById('wish').onclick=function(){
-    salute();
-    toast.textContent=wishes[Math.floor(Math.random()*wishes.length)];
-    toast.classList.add('show');
-    clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3500);
-  };
-
-  /* --- Таймер --- */
-  function pad(n){return n<10?'0'+n:n}
-  function tick(){
-    var now=new Date();
-    if(now.getMonth()===0&&now.getDate()<=7){
-      document.getElementById('cd-title').textContent='🎉 С Новым '+now.getFullYear()+' годом!';
-      document.getElementById('cd').style.display='none';return;
+    function updateHeader() {
+      header.classList.toggle('scrolled', window.scrollY > 24);
     }
-    var y=now.getFullYear()+1,diff=new Date(y,0,1)-now;
-    document.getElementById('cd-title').textContent='До '+y+' года';
-    document.getElementById('d').textContent=Math.floor(diff/864e5);
-    document.getElementById('h').textContent=pad(Math.floor(diff/36e5)%24);
-    document.getElementById('m').textContent=pad(Math.floor(diff/6e4)%60);
-    document.getElementById('s').textContent=pad(Math.floor(diff/1e3)%60);
-  }
-  tick();setInterval(tick,1000);
-  document.getElementById('year').textContent=new Date().getFullYear();
 
-  /* --- Появление при скролле --- */
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('show');io.unobserve(en.target)}
+    function closeMenu() {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Открыть меню');
+      navLinks.classList.remove('open');
+    }
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    menuToggle.addEventListener('click', () => {
+      const willOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(willOpen));
+      menuToggle.setAttribute('aria-label', willOpen ? 'Закрыть меню' : 'Открыть меню');
+      navLinks.classList.toggle('open', willOpen);
     });
-  },{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(r,i){
-    r.style.transitionDelay=(i%3)*0.12+'s';io.observe(r);
-  });
 
-  /* --- Мобильное меню --- */
-  var links=document.getElementById('links'),burger=document.getElementById('burger');
-  burger.onclick=function(){links.classList.toggle('open');burger.textContent=links.classList.contains('open')?'✕':'☰'};
-  links.querySelectorAll('a').forEach(function(a){a.onclick=function(){links.classList.remove('open');burger.textContent='☰'}});
-
-  /* --- След курсора --- */
-  var last=0;
-  if(matchMedia('(pointer: fine)').matches){
-    document.addEventListener('mousemove',function(e){
-      if(!fxOn||Date.now()-last<60)return;last=Date.now();
-      var s=document.createElement('span');
-      s.className='trail';s.textContent=Math.random()>.5?'❄':'✦';
-      s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
-      s.style.fontSize=(Math.random()*8+8)+'px';
-      document.body.appendChild(s);
-      setTimeout(function(){s.remove()},1000);
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
     });
-  }
 
-  /* --- Вкл/выкл эффектов --- */
-  document.getElementById('toggle').onclick=function(){
-    fxOn=!fxOn;
-    garland.style.display=fxOn?'flex':'none';
-    this.style.opacity=fxOn?1:.5;
-  };
-})();
-</script>
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.nav-wrap')) closeMenu();
+    });
+
+    /* Плавное появление блоков */
+    const revealItems = document.querySelectorAll('.reveal');
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+
+    /* Подсветка карточек за курсором */
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.spotlight').forEach(card => {
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    /* Обратный отсчёт */
+    const countdownTitle = document.getElementById('countdown-title');
+    const newYearLabel = document.getElementById('new-year-label');
+    const countdownFields = {
+      days: document.getElementById('days'),
+      hours: document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds')
+    };
+
+    function updateCountdown() {
+      const now = new Date();
+      const isNewYearDay = now.getMonth() === 0 && now.getDate() === 1;
+      const target = new Date(now.getFullYear() + 1, 0, 1);
+
+      if (isNewYearDay) {
+        countdownTitle.textContent = 'С Новым годом!';
+        newYearLabel.textContent = now.getFullYear();
+        Object.values(countdownFields).forEach(field => field.textContent = '00');
+        return;
+      }
+
+      const distance = Math.max(0, target.getTime() - now.getTime());
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
+
+      countdownTitle.textContent = 'До Нового года';
+      newYearLabel.textContent = target.getFullYear();
+      countdownFields.days.textContent = String(days).padStart(2, '0');
+      countdownFields.hours.textContent = String(hours).padStart(2, '0');
+      countdownFields.minutes.textContent = String(minutes).padStart(2, '0');
+      countdownFields.seconds.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    /* Снег */
+    const canvas = document.getElementById('snow');
+    const context = canvas.getContext('2d');
+
+    if (context && !reduceMotion) {
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      const random = (min, max) => Math.random() * (max - min) + min;
+
+      function createFlake(initial = false) {
+        return {
+          x: random(0, width),
+          y: initial ? random(0, height) : random(-30, -5),
+          radius: random(0.6, 2.2),
+          speed: random(0.25, 0.85),
+          drift: random(-0.18, 0.18),
+          phase: random(0, Math.PI * 2),
+          opacity: random(0.25, 0.75)
+        };
+      }
+
+      function resizeSnow() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        const count = Math.min(140, Math.max(35, Math.floor(width * height / 11000)));
+        flakes = Array.from({ length: count }, () => createFlake(true));
+      }
+
+      function drawSnow() {
+        context.clearRect(0, 0, width, height);
+
+        for (const flake of flakes) {
+          flake.phase += 0.008;
+          flake.y += flake.speed;
+          flake.x += flake.drift + Math.sin(flake.phase) * 0.12;
+
+          if (flake.y > height + 5) {
+            Object.assign(flake, createFlake(false));
+          }
+
+          if (flake.x < -10) flake.x = width + 10;
+          if (flake.x > width + 10) flake.x = -10;
+
+          context.beginPath();
+          context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          context.fillStyle = `rgba(240, 249, 255, ${flake.opacity})`;
+          context.fill();
+        }
+
+        requestAnimationFrame(drawSnow);
+      }
+
+      resizeSnow();
+      drawSnow();
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeSnow, 180);
+      });
+    }
+  </script>
 </body>
 </html>
